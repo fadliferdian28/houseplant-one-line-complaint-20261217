@@ -20,6 +20,9 @@ COMPLAINT = (
 
 
 def main() -> None:
+    # Fail loudly in development rather than silently at the gate if a
+    # future edit ever pushes the line past the 160-character cap.
+    assert 1 <= len(COMPLAINT) <= 160, len(COMPLAINT)
     # The grader points MAKEFUN_OUTPUT_DIR at its own folder; locally
     # the same code falls back to /output so behaviour never forks.
     target_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
